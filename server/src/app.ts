@@ -1,8 +1,13 @@
 import express from "express";
+import logRequests from "./middlewares/logs.middleware.js";
 
 export const app = express();
 app.use(express.json());
 
+// adding request logger middleware
+app.use(logRequests);
+
+// testing route
 app.get("/", (_req, res) => {
   try {
     res.writeHead(200, { "content-type": "application/json" });
@@ -17,3 +22,4 @@ app.get("/", (_req, res) => {
     }
   }
 });
+
