@@ -1,4 +1,5 @@
 import express from "express";
+import authRouter from "./routes/auth.routes.js";
 import logRequests from "./middlewares/logs.middleware.js";
 
 export const app = express();
@@ -23,3 +24,5 @@ app.get("/", (_req, res) => {
   }
 });
 
+// all other routes
+app.use("/auth", authRouter);
